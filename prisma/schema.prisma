@@ -1,0 +1,42 @@
+generator client {
+  provider     = "prisma-client-js"
+  output       = "./generated"
+  previewFeatures = ["driverAdapters"]
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model TradeOrder {
+  id        String      @id @default(uuid())
+  side      OrderSide
+  type      OrderType
+  amount    Decimal     @db.Decimal(18, 2)
+  price     Decimal     @db.Decimal(18, 5)
+  status    OrderStatus @default(open)
+  pair      String
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  deletedAt DateTime?
+
+  @@map("trade_order")
+}
+
+enum OrderSide {
+  buy
+  sell
+}
+
+enum OrderType {
+  limit
+  market
+  stop
+}
+
+enum OrderStatus {
+  open
+  cancelled
+  executed
+}
